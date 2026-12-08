@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Urlshortx-traffic-generation-platform
 
-## Getting Started
+**Shotex**: a local app for promoting your urlshortx links honestly and seeing which posts bring real visitors.
 
-First, run the development server:
+- **Links + dashboard**: add short links, share tracked addresses (`/go/<slug>?s=<source>`), see real clicks by day and source, live. Bots and link-preview fetches are filtered. Enter each day's urlshortx views and earnings to compare.
+- **Write posts**: Claude (or templates) writes posts for Telegram, Discord, Facebook, Reddit, X, WhatsApp and Pinterest. Every post goes to the queue as a draft.
+- **Post queue + channels**: approve drafts. Telegram channels, Discord webhooks and Facebook Pages are published automatically with spacing and a daily cap per channel. Reddit, X, WhatsApp and Pinterest get copy and open buttons so you post them yourself.
+- **Audience finder**: Claude suggests communities and hashtags with notes on their self-promotion rules. Mark each one as checked after reading its rules.
+- **Landing pages**: simple articles at `/p/<slug>` with a button to your link. Useful where platforms block short links. Views and click-through are tracked.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in ANTHROPIC_API_KEY and ADMIN_PASSWORD
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Needs Node.js 22.13+ (uses the built-in `node:sqlite`). Data is stored in `data/shotex.db`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+For tracking and landing pages, visitors must be able to reach the app. Run it on a server or use a tunnel (`cloudflared tunnel --url http://localhost:3000`), set `ADMIN_PASSWORD` first, then save the public address on the Settings page.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Rules the app keeps to
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Nothing is published without your approval.
+- Only real visits are counted. There is no click simulation, no proxies, no auto-refresh.
+- Auto-posting only goes to channels you own or manage, through official APIs, at a limited pace.
+- Generated posts don't invent claims, reviews or urgency.
