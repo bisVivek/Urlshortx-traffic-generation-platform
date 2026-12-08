@@ -1,0 +1,34 @@
+# Runs on the server in ~/shotex next to a .env file (see DEPLOY.md).
+# Caddy serves HTTPS for $DOMAIN (free certificate from Let's Encrypt) and forwards to the app.
+# The app itself is not exposed to the internet directly.
+
+services:
+  app:
+    image: ${SHOTEX_IMAGE:-ghcr.io/bisvivek/urlshortx-traffic-generation-platform:latest}
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - shotex-data:/app/data
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+volumes:
+  shotex-data:
+  caddy-data:
+  caddy-config:

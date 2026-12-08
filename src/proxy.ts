@@ -2,12 +2,12 @@ import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_COOKIE, adminPassword, sessionToken, timingSafeEqual } from "@/lib/auth";
 
 /**
- * Public: /go/* (tracked redirects), /p/* (landing pages), /login.
+ * Public: /go/* (tracked redirects), /p/* (landing pages), /login, /api/health.
  * Everything else is the admin app:
  *  - ADMIN_PASSWORD set   -> requires the login cookie.
  *  - ADMIN_PASSWORD unset -> only reachable from this computer (localhost).
  */
-const PUBLIC_PREFIXES = ["/go/", "/p/", "/login", "/api/auth"];
+const PUBLIC_PREFIXES = ["/go/", "/p/", "/login", "/api/auth", "/api/health"];
 
 const LOOPBACK = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1", "localhost"]);
 

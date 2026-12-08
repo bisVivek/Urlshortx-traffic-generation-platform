@@ -8,6 +8,8 @@ import path from "node:path";
  * File lives in ./data/shotex.db. Schema is created on first use.
  */
 
+// The build's file tracer copies ./data into .next/standalone; package.json's
+// postbuild step deletes it again so a local database never ships with a build.
 const DATA_DIR = path.join(process.cwd(), "data");
 const DB_PATH = process.env.SHOTEX_DB_PATH || path.join(DATA_DIR, "shotex.db");
 

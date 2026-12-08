@@ -26,3 +26,7 @@ For tracking and landing pages, visitors must be able to reach the app. Run it o
 - Only real visits are counted. There is no click simulation, no proxies, no auto-refresh.
 - Auto-posting only goes to channels you own or manage, through official APIs, at a limited pace.
 - Generated posts don't invent claims, reviews or urgency.
+
+## Put it online
+
+See [DEPLOY.md](DEPLOY.md): one small server with Docker, HTTPS via Caddy, and automatic deploys from GitHub Actions on every push to `main` (`.github/workflows/ci-cd.yml`).

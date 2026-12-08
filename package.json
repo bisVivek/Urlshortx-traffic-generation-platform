@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postbuild": "node -e \"require('fs').rmSync('.next/standalone/data',{recursive:true,force:true})\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
@@ -26,5 +27,8 @@
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }
